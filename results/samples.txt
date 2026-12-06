@@ -1,0 +1,11 @@
+starter -> generated name (temperature 0.9, names already in the dataset skipped)
+a -> Antoa
+k -> Koasreh
+s -> Samhey
+m -> Meya
+r -> Ria
+pr -> Priklia
+sh -> Sha
+d -> Darel
+v -> Videy
+ta -> Taspi
