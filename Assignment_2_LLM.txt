@@ -1,0 +1,186 @@
+LARGE LANGUAGE MODEL (LLM) FUNDAMENTALS Questions and Answers
+
+1.  What is preparing a text dataset?
+
+Answer: A text dataset is a collection of text used to train a machine
+learning model. Preparing a text dataset means collecting, cleaning, and
+organizing text before training.
+
+Main steps: 1. Data collection: Gather text from sources such as books,
+articles, and websites. 2. Cleaning: Remove unwanted symbols, extra
+spaces, and duplicate content. 3. Normalization: Convert text into a
+consistent format, such as lowercase. 4. Splitting: Divide the data into
+training and validation datasets.
+
+Example: Original text: “HELLO!!! I am Learning AI.” Cleaned text:
+“hello i am learning ai”
+
+Purpose: Clean and consistent data helps a model learn language patterns
+more effectively.
+
+2.  What is character-level tokenization?
+
+Answer: Tokenization is the process of dividing text into smaller units
+called tokens. In character-level tokenization, each individual
+character is treated as one token. Spaces can also be treated as tokens.
+
+Example: Input: hello Tokens: [‘h’, ‘e’, ‘l’, ‘l’, ‘o’]
+
+Advantages: - It is simple to implement. - It can represent any word
+using individual characters. - It does not require a large word
+vocabulary.
+
+Disadvantages: - It produces longer sequences than word-level
+tokenization. - The model must learn words from individual characters. -
+Longer sequences can require more processing.
+
+Purpose: Character-level tokenization converts text into small units
+that a machine learning model can process.
+
+3.  Explain vocabulary creation and encoding/decoding.
+
+Answer: A vocabulary is a collection of all unique tokens found in a
+dataset. In character-level tokenization, the vocabulary contains all
+unique characters.
+
+Example dataset: hello help
+
+Unique characters: h, e, l, o, p
+
+Example vocabulary: h = 0 e = 1 l = 2 o = 3 p = 4
+
+Encoding: Encoding converts text into numerical token IDs. The word
+“hello” becomes [0, 1, 2, 2, 3].
+
+Decoding: Decoding converts numerical token IDs back into text. [0, 1,
+2, 2, 3] becomes “hello”.
+
+Purpose: Neural networks process numerical data, so encoding converts
+text into numbers that the model can use. Decoding converts the numbers
+back into readable text.
+
+4.  Explain next-token prediction and bigram language models.
+
+Answer: Next-token prediction is the process of predicting the next
+token based on the tokens that came before it.
+
+Example: Input: “I am learning” Possible predicted next token: “AI”
+Generated sentence: “I am learning AI.”
+
+A bigram language model predicts the next token using only the
+immediately previous token. The word “bi” means two.
+
+Example: Sentence: “I love programming” Bigrams: (I, love) (love,
+programming)
+
+Suppose the training data contains: I love AI I love Python I like
+coding
+
+The model may learn: - After “I”, the next word may be “love” or
+“like”. - After “love”, the next word may be “AI” or “Python”. - After
+“like”, the next word may be “coding”.
+
+Limitation: A bigram model considers only the previous token. Therefore,
+it cannot capture longer relationships across a sentence.
+
+Purpose: Bigram models demonstrate how language models learn token
+relationships and predict what comes next.
+
+5.  What are training loss and validation loss?
+
+Answer: Loss measures how far a model’s predictions are from the correct
+answers. It is used to evaluate how well the model is learning.
+
+Training loss: Training loss measures prediction error on the training
+dataset. A decreasing training loss generally indicates that the model
+is learning the training examples.
+
+Validation loss: Validation loss measures prediction error on a separate
+dataset that is not used to update the model’s weights. It indicates how
+well the model performs on unseen data.
+
+Overfitting: Overfitting occurs when a model learns the training data
+too closely but performs poorly on new data. One possible sign is that
+training loss continues to decrease while validation loss starts
+increasing.
+
+Purpose: Training and validation loss help measure model performance and
+identify problems such as overfitting.
+
+6.  What is sampling in generated text?
+
+Answer: Sampling is the process of selecting the next token from the
+probability distribution predicted by a language model. The model can
+choose among several possible tokens rather than always selecting the
+most probable one.
+
+Example: Input: “The sky is”
+
+Possible next-token probabilities: blue = 70% clear = 20% beautiful =
+10%
+
+The model may generate: “The sky is blue.” “The sky is clear.” “The sky
+is beautiful.”
+
+Temperature: Temperature controls the randomness of token selection. -
+Low temperature: Produces more predictable and focused text. - Higher
+temperature: Produces more varied and random text.
+
+Purpose: Sampling allows a language model to generate different possible
+sentences and responses.
+
+7.  Give a conceptual introduction to self-attention.
+
+Answer: Self-attention is a mechanism used in Transformer-based language
+models. It helps a model identify relationships between different tokens
+in a sequence by deciding which tokens are important to one another.
+
+Example: “The animal did not cross the road because it was tired.”
+
+To understand the sentence, a model needs to determine what the word
+“it” refers to. Self-attention helps the model use surrounding context
+to identify relevant relationships.
+
+Self-attention uses three main components: 1. Query (Q): Represents what
+information a token is looking for. 2. Key (K): Represents information
+used to match with a query. 3. Value (V): Contains the information that
+can be passed to other tokens.
+
+The model compares queries with keys to calculate attention scores.
+These scores determine how much information is taken from each token’s
+value.
+
+Advantages: - Helps identify relationships between words. - Captures
+long-distance dependencies. - Allows tokens to be processed in parallel
+during training. - Helps the model use context when processing language.
+
+Purpose: Self-attention helps a model understand the context and
+relationships between tokens instead of treating each token
+independently.
+
+QUICK REVISION
+
+1.  Preparing a text dataset: Collecting, cleaning, and organizing text
+    data.
+2.  Character-level tokenization: Splitting text into individual
+    characters.
+3.  Vocabulary and encoding/decoding: Assigning numerical IDs to tokens
+    and converting them back into text.
+4.  Next-token prediction and bigrams: Predicting the next token; a
+    bigram uses the immediately previous token.
+5.  Training and validation loss: Measuring prediction error on training
+    and unseen validation data.
+6.  Sampling generated text: Selecting tokens from predicted
+    probabilities to create text.
+7.  Self-attention: Identifying relationships and context between
+    tokens.
+
+HOW THE CONCEPTS FIT TOGETHER
+
+Text dataset | v Tokenization | v Vocabulary creation and encoding | v
+Language model learns patterns and predicts next tokens | v Loss
+calculation evaluates predictions | v Sampling generates text
+
+Self-attention is a mechanism used in Transformer language models to
+learn contextual relationships between tokens. It is not simply the
+final step in this sequence; it is part of the model architecture.
